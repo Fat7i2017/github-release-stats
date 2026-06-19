@@ -12,46 +12,54 @@
     <section class="hero card">
       <div class="eyebrow">Built by Abdallah Aboelmagd</div>
       <h1>GitHub Release Stats</h1>
-      <p class="subtitle">Display live GitHub stars, release downloads, latest versions, and release dates inside WordPress.</p>
+      <p class="subtitle">Display GitHub stars, release downloads, latest versions, and release dates in WordPress using simple shortcodes.</p>
       <div class="actions">
         <a class="button primary" href="https://github.com/Fat7i2017/github-release-stats/releases">Download Plugin</a>
         <a class="button secondary" href="https://github.com/Fat7i2017/github-release-stats">View on GitHub</a>
       </div>
-      <div class="hero-stats">
-        <div class="mini-stat">
-          <span class="material-symbols-outlined" aria-hidden="true">download</span>
-          <span>Release downloads</span>
-        </div>
-        <div class="mini-stat">
-          <span class="material-symbols-outlined" aria-hidden="true">star</span>
-          <span>Repository stars</span>
-        </div>
-        <div class="mini-stat">
-          <span class="material-symbols-outlined" aria-hidden="true">update</span>
-          <span>Latest versions</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="grid two-up">
-      <article class="card">
-        <h2>Problem</h2>
-        <p>WordPress sites often need real GitHub project numbers without manually updating them. Stars go stale, download counts drift, and release versions become easy to forget.</p>
-      </article>
-      <article class="card">
-        <h2>Solution</h2>
-        <p>Use lightweight shortcodes to show cached GitHub stats anywhere in WordPress. The plugin fetches public API data, caches it safely, and renders clean output without heavy setup.</p>
-      </article>
     </section>
 
     <section class="card">
       <h2>Shortcode examples</h2>
       <div class="code-grid">
-        <pre><code>[github_repo_stars owner="Fat7i2017" repo="pullframe-releases"]</code></pre>
-        <pre><code>[github_release_downloads owner="Fat7i2017" repo="pullframe-releases" assets=".dmg,.exe,.zip"]</code></pre>
-        <pre><code>[github_latest_release owner="Fat7i2017" repo="pullframe-releases"]</code></pre>
-        <pre><code>[github_project_stats owner="Fat7i2017" repo="pullframe-releases" assets=".dmg,.exe,.zip"]</code></pre>
+        <pre><code>[github_repo_stars owner="your-github-name" repo="your-repo"]</code></pre>
+        <pre><code>[github_release_downloads owner="your-github-name" repo="your-repo" assets=".dmg,.exe,.zip"]</code></pre>
+        <pre><code>[github_latest_release owner="your-github-name" repo="your-repo"]</code></pre>
+        <pre><code>[github_latest_release_date owner="your-github-name" repo="your-repo" format="relative"]</code></pre>
       </div>
+    </section>
+
+    <section class="grid three-up">
+      <article class="card feature-card">
+        <span class="material-symbols-outlined" aria-hidden="true">star</span>
+        <h2>Stars count</h2>
+        <p>Display repository stars anywhere in WordPress with a simple shortcode.</p>
+      </article>
+      <article class="card feature-card">
+        <span class="material-symbols-outlined" aria-hidden="true">download</span>
+        <h2>Release downloads</h2>
+        <p>Count matching GitHub release assets without including source code downloads.</p>
+      </article>
+      <article class="card feature-card">
+        <span class="material-symbols-outlined" aria-hidden="true">sell</span>
+        <h2>Latest version</h2>
+        <p>Show the latest release tag or version right next to your project content.</p>
+      </article>
+      <article class="card feature-card">
+        <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+        <h2>Relative dates</h2>
+        <p>Display update timing as a normal date or a relative phrase like 2 hours ago.</p>
+      </article>
+      <article class="card feature-card">
+        <span class="material-symbols-outlined" aria-hidden="true">sync</span>
+        <h2>Cached API requests</h2>
+        <p>GitHub responses are cached in WordPress so pages stay fast and requests stay controlled.</p>
+      </article>
+      <article class="card feature-card">
+        <span class="material-symbols-outlined" aria-hidden="true">key</span>
+        <h2>Optional GitHub token</h2>
+        <p>Add a server-side token to reduce rate-limit pressure when you need more reliability.</p>
+      </article>
     </section>
 
     <section class="card flow-card">
@@ -59,11 +67,11 @@
       <div class="flow">
         <div class="flow-step">
           <span class="material-symbols-outlined" aria-hidden="true">code</span>
-          <strong>GitHub API</strong>
+          <strong>GitHub REST API</strong>
         </div>
         <div class="flow-arrow">→</div>
         <div class="flow-step">
-          <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+          <span class="material-symbols-outlined" aria-hidden="true">database</span>
           <strong>WordPress cache</strong>
         </div>
         <div class="flow-arrow">→</div>
@@ -74,19 +82,14 @@
       </div>
     </section>
 
-    <section class="grid two-up">
-      <article class="card">
-        <h2>Support</h2>
-        <p>Need help, found a bug, or want a feature?</p>
-        <p><a href="mailto:me@fat7i2017.com">me@fat7i2017.com</a></p>
-        <p><a href="https://github.com/Fat7i2017/github-release-stats/issues">Open a GitHub issue</a></p>
-      </article>
-      <article class="card">
-        <h2>Author</h2>
-        <p>Built by Abdallah Aboelmagd.</p>
-        <p><a href="https://abdallahaboelmagd.com">Website</a></p>
-        <p><a href="https://github.com/Fat7i2017">GitHub profile</a></p>
-      </article>
+    <section class="card author-card">
+      <h2>Built by</h2>
+      <p>GitHub Release Stats is built by Abdallah Aboelmagd.</p>
+      <div class="actions">
+        <a class="button secondary" href="https://abdallahaboelmagd.com">Website</a>
+        <a class="button secondary" href="https://github.com/Fat7i2017">GitHub</a>
+        <a class="button secondary" href="https://www.buymeacoffee.com/fat7i2017">Buy Me a Coffee</a>
+      </div>
     </section>
   </main>
 </body>

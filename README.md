@@ -1,159 +1,168 @@
 # GitHub Release Stats
 
-GitHub Release Stats is an open-source WordPress plugin for showing live GitHub repository stars, release asset download totals, latest release versions, and latest release dates anywhere on a WordPress site using shortcodes.
+GitHub Release Stats is a lightweight WordPress plugin for displaying GitHub stars, release download counts, latest release versions, and release dates using simple shortcodes.
 
 Built by Abdallah Aboelmagd  
-Website: https://abdallahaboelmagd.com
+Website: https://abdallahaboelmagd.com  
+GitHub: https://github.com/Fat7i2017  
+Buy Me a Coffee: https://www.buymeacoffee.com/fat7i2017
 
-## Why this plugin exists
+## What problem it solves
 
-This project started as a utility for the PullFrame Labs page, where project numbers needed to stay current without manually updating the website. The goal was simple: make GitHub project stats easy to reuse in WordPress, then turn the solution into a generic public plugin that works for any public GitHub repository.
+If you publish software on GitHub, the numbers on your website can go stale fast. GitHub Release Stats helps you display live repository stars, release asset downloads, latest versions, and release dates inside WordPress without manually updating those values.
 
-## What the plugin does
+## Features
 
-- Fetches repository stars from the GitHub REST API
-- Sums release asset downloads across public releases
-- Supports asset filtering by extension or keyword
-- Shows the latest release version
-- Shows the latest release date in relative or formatted form
-- Uses WordPress transients for cached API polling
-- Falls back to cached values or `0` if GitHub fails
-
-## Key features
-
-- Generic support for any public GitHub repository
-- Lightweight plain PHP plugin with no build step
-- Shortcodes for individual values or a combined stats block
-- Optional GitHub API token to reduce rate-limit issues
-- Admin tools for cache clearing and connection testing
-- Public-ready documentation and GPL-compatible licensing
+- Display GitHub repository stars
+- Display total release asset downloads
+- Filter downloads by extension or keyword
+- Display the latest release tag or version
+- Display the latest release date
+- Support relative dates like `just now`, `2 hours ago`, or `3 weeks ago`
+- Cache GitHub API responses with WordPress transients
+- Use an optional GitHub API token to reduce rate-limit issues
+- Clear cached values and test GitHub connectivity from WordPress admin
 
 ## Installation
 
-1. Download `github-release-stats-v0.1.0.zip` from the GitHub release or repository.
+1. Download the latest plugin ZIP from the GitHub releases page.
 2. In WordPress admin, go to `Plugins -> Add New -> Upload Plugin`.
 3. Upload the ZIP file and activate the plugin.
 4. Go to `Settings -> GitHub Release Stats`.
-5. Optionally add a GitHub API token.
-6. Add any of the shortcodes below to posts, pages, widgets, or template content.
+5. Optionally add a GitHub API token and set a default cache duration.
 
-## Shortcodes
+## Quick start
 
-### Stars
+1. Copy one of the shortcodes below.
+2. Replace `your-github-name` and `your-repo`.
+3. Paste the shortcode into a post, page, widget, or any shortcode-enabled content area.
 
-```text
-[github_repo_stars owner="Fat7i2017" repo="pullframe-releases"]
-```
+## Shortcode examples
 
-Outputs only a formatted number such as `42`.
-
-### Release downloads
+### Show release downloads
 
 ```text
-[github_release_downloads owner="Fat7i2017" repo="pullframe-releases" assets=".dmg,.exe,.zip"]
+[github_release_downloads owner="your-github-name" repo="your-repo" assets=".dmg,.exe,.zip"]
 ```
 
-Outputs only a formatted number such as `1,248`.
-
-### Latest release version
+### Show stars
 
 ```text
-[github_latest_release owner="Fat7i2017" repo="pullframe-releases"]
+[github_repo_stars owner="your-github-name" repo="your-repo"]
 ```
 
-Outputs the latest release tag or name such as `v1.2.3`.
-
-### Latest release date
+### Show both downloads and stars
 
 ```text
-[github_latest_release_date owner="Fat7i2017" repo="pullframe-releases" format="relative"]
+[github_project_stats owner="your-github-name" repo="your-repo" assets=".dmg,.exe,.zip"]
 ```
 
-Outputs values such as `2 hours ago`, `1 day ago`, or `3 weeks ago`.
-
-You can also pass a normal date format:
+### Show latest version
 
 ```text
-[github_latest_release_date owner="Fat7i2017" repo="pullframe-releases" format="F j, Y"]
+[github_latest_release owner="your-github-name" repo="your-repo"]
 ```
 
-### Combined project stats
+### Show relative release date
 
 ```text
-[github_project_stats owner="Fat7i2017" repo="pullframe-releases" assets=".dmg,.exe,.zip"]
+[github_latest_release_date owner="your-github-name" repo="your-repo" format="relative"]
 ```
 
-Outputs a simple HTML block containing downloads, stars, latest version, and latest release date.
-
-## PullFrame example
-
-These shortcodes work for the PullFrame releases repository:
+### Show a formatted release date
 
 ```text
-[github_release_downloads owner="Fat7i2017" repo="pullframe-releases" assets=".dmg,.exe,.zip"]
-[github_repo_stars owner="Fat7i2017" repo="pullframe-releases"]
-[github_latest_release owner="Fat7i2017" repo="pullframe-releases"]
-[github_latest_release_date owner="Fat7i2017" repo="pullframe-releases" format="relative"]
+[github_latest_release_date owner="your-github-name" repo="your-repo" format="F j, Y"]
 ```
 
-## Asset filtering
+## Attribute reference
 
-The `assets` attribute accepts comma-separated extensions or keywords, such as:
+- `owner`: GitHub username or organization
+- `repo`: GitHub repository name
+- `assets`: Comma-separated file extensions or keywords to count
+- `cache`: Optional cache duration in seconds
+- `format`: Use `relative` or a normal PHP date format for release dates
+
+Example with cache override:
 
 ```text
-.dmg,.exe,.zip,.pkg,.msi,.deb,.rpm,.AppImage,mac,windows
+[github_release_downloads owner="your-github-name" repo="your-repo" assets=".dmg,.exe,.zip" cache="1800"]
 ```
 
-If no filter is provided, all release assets are counted.
+This counts matching release assets only. It does not count GitHub source code downloads.
 
-## Cache behavior
+## Cache explanation
 
 - Default cache duration is `1800` seconds, which is 30 minutes
 - You can change the default in `Settings -> GitHub Release Stats`
-- You can override cache duration per shortcode:
-
-```text
-[github_release_downloads owner="Fat7i2017" repo="pullframe-releases" assets=".dmg,.exe,.zip" cache="3600"]
-```
-
-- If the GitHub API fails, the plugin shows cached values when available
+- You can override cache duration per shortcode
+- If the GitHub API fails, the plugin uses cached values when available
 - If no cached value exists yet, the plugin safely returns `0`
-- The plugin never shows raw API errors to public visitors
+- Raw GitHub API errors are never shown to public visitors
 
-## GitHub token
+## GitHub token explanation
 
 - A GitHub API token is optional
-- It can help avoid rate limits on higher-traffic sites
-- The token is stored in WordPress options and used only in server-side `wp_remote_get` requests
-- The token is never exposed on the frontend
+- It is stored server-side in WordPress options
+- It is never exposed on the frontend
+- It helps avoid GitHub API rate limits on busier sites or during frequent refreshes
+
+## Rate limits
+
+GitHub applies API rate limits to unauthenticated requests. For small or low-traffic sites, the plugin often works fine without a token. For more reliable refreshes, especially across multiple pages or repos, adding a token is recommended.
 
 ## Support
 
 - Email: me@fat7i2017.com
 - GitHub Issues: https://github.com/Fat7i2017/github-release-stats/issues
 
-For bugs, feature requests, or support, users can open a GitHub issue or email `me@fat7i2017.com`.
+For bugs, feature requests, or support, you can open a GitHub issue or send an email.
 
-## Contribution notes
+## Screenshots
 
-Contributions are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request. Useful contributions include:
+- Polished WordPress admin settings page
+- Simple shortcode examples and attribute reference
+- Static landing page included in the repository
+- Social carousel assets included in `/social-carousel`
 
-- Bug fixes
-- Documentation improvements
-- UX polish for the admin page
-- Better test coverage in WordPress environments
-- Thoughtful feature proposals that keep the plugin lightweight
+## FAQ
+
+### Does this plugin work with any GitHub repository?
+
+Yes, as long as the repository is public and the GitHub API can access its releases and metadata.
+
+### Does it count source code downloads from GitHub release pages?
+
+No. It counts matching release assets only.
+
+### Can I filter by file type?
+
+Yes. Use the `assets` attribute with values such as `.dmg`, `.exe`, `.zip`, `.pkg`, `.deb`, `.rpm`, `.AppImage`, `.msi`, `mac`, or `windows`.
+
+### What happens if GitHub is temporarily unavailable?
+
+The plugin falls back to the most recently cached value. If there is no cached value yet, it returns `0`.
+
+### Does this plugin add credits to my website automatically?
+
+No. It does not inject creator credits into frontend output.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.
 
 ## Known limitation
 
-GitHub does not provide instant webhooks for every release asset download, so release download counts are refreshed using cached API polling rather than real-time push events.
+GitHub does not provide real-time webhook events for every release asset download. Download counts are refreshed using cached GitHub API requests.
 
-## Open source license
-
-This project is licensed under the GPL-2.0-or-later license. See [LICENSE](./LICENSE).
-
-## Author
+## Credits
 
 Built by Abdallah Aboelmagd  
 Website: https://abdallahaboelmagd.com  
-GitHub: https://github.com/Fat7i2017
+GitHub: https://github.com/Fat7i2017  
+Email: me@fat7i2017.com  
+Buy Me a Coffee: https://www.buymeacoffee.com/fat7i2017
+
+## License
+
+GPL-2.0-or-later. See [LICENSE](./LICENSE).

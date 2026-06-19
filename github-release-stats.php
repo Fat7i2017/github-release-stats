@@ -3,7 +3,7 @@
  * Plugin Name: GitHub Release Stats
  * Plugin URI:  https://github.com/Fat7i2017/github-release-stats
  * Description: Display GitHub repository stars, release download counts, latest versions, and release dates with WordPress shortcodes.
- * Version:     0.1.0
+ * Version:     0.1.1
  * Author:      Abdallah Aboelmagd
  * Author URI:  https://abdallahaboelmagd.com
  * License:     GPL-2.0-or-later
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GRS_VERSION', '0.1.0' );
+define( 'GRS_VERSION', '0.1.1' );
 define( 'GRS_PLUGIN_FILE', __FILE__ );
 define( 'GRS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GRS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -31,7 +31,7 @@ define( 'GRS_SUPPORT_EMAIL', 'me@fat7i2017.com' );
 define( 'GRS_WEBSITE_URL', 'https://abdallahaboelmagd.com' );
 define( 'GRS_GITHUB_URL', 'https://github.com/Fat7i2017/github-release-stats' );
 define( 'GRS_GITHUB_ISSUES_URL', 'https://github.com/Fat7i2017/github-release-stats/issues' );
-define( 'GRS_SUPPORT_URL', 'https://buymeacoffee.com/' );
+define( 'GRS_SUPPORT_URL', 'https://www.buymeacoffee.com/fat7i2017' );
 
 require_once GRS_PLUGIN_DIR . 'includes/class-grs-cache.php';
 require_once GRS_PLUGIN_DIR . 'includes/class-grs-api.php';

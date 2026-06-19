@@ -72,20 +72,13 @@ class GRS_Shortcodes {
 		$args = self::normalize_atts( $atts );
 
 		if ( ! self::has_required_repo_args( $args ) ) {
-			return self::build_stats_markup( 0, 0, '0', '0' );
+			return self::build_stats_markup( 0, 0 );
 		}
 
 		$downloads = GRS_API::get_release_downloads( $args['owner'], $args['repo'], $args['assets'], $args['cache'] );
 		$stars     = GRS_API::get_repo_stars( $args['owner'], $args['repo'], $args['cache'] );
-		$release   = GRS_API::get_latest_release_tag( $args['owner'], $args['repo'], $args['cache'] );
-		$date      = self::format_release_date( GRS_API::get_latest_release_date( $args['owner'], $args['repo'], $args['cache'] ), $args['format'] );
 
-		return self::build_stats_markup(
-			$downloads,
-			$stars,
-			'' !== $release ? $release : '0',
-			'' !== $date ? $date : '0'
-		);
+		return self::build_stats_markup( $downloads, $stars );
 	}
 
 	/**
@@ -183,7 +176,13 @@ class GRS_Shortcodes {
 		}
 
 		if ( 'relative' === strtolower( $format ) ) {
-			return human_time_diff( $timestamp, current_time( 'timestamp', true ) ) . ' ago';
+			$now = current_time( 'timestamp', true );
+
+			if ( abs( $now - $timestamp ) < MINUTE_IN_SECONDS ) {
+				return 'just now';
+			}
+
+			return human_time_diff( $timestamp, $now ) . ' ago';
 		}
 
 		return wp_date( $format, $timestamp );
@@ -194,21 +193,15 @@ class GRS_Shortcodes {
 	 *
 	 * @param int    $downloads Download count.
 	 * @param int    $stars Star count.
-	 * @param string $release Latest release tag.
-	 * @param string $date Latest release date.
 	 * @return string
 	 */
-	private static function build_stats_markup( $downloads, $stars, $release, $date ) {
+	private static function build_stats_markup( $downloads, $stars ) {
 		return sprintf(
-			'<div class="grs-stats"><span class="grs-stat grs-downloads"><span class="grs-label">%1$s</span><span class="grs-value">%2$s</span></span><span class="grs-stat grs-stars"><span class="grs-label">%3$s</span><span class="grs-value">%4$s</span></span><span class="grs-stat grs-release"><span class="grs-label">%5$s</span><span class="grs-value">%6$s</span></span><span class="grs-stat grs-release-date"><span class="grs-label">%7$s</span><span class="grs-value">%8$s</span></span></div>',
+			'<div class="grs-stats"><span class="grs-stat grs-downloads"><span class="grs-label">%1$s</span><span class="grs-value">%2$s</span></span><span class="grs-stat grs-stars"><span class="grs-label">%3$s</span><span class="grs-value">%4$s</span></span></div>',
 			esc_html__( 'Downloads', 'github-release-stats' ),
 			esc_html( number_format_i18n( $downloads ) ),
 			esc_html__( 'Stars', 'github-release-stats' ),
-			esc_html( number_format_i18n( $stars ) ),
-			esc_html__( 'Latest Version', 'github-release-stats' ),
-			esc_html( $release ),
-			esc_html__( 'Updated', 'github-release-stats' ),
-			esc_html( $date )
+			esc_html( number_format_i18n( $stars ) )
 		);
 	}
 }

@@ -1,0 +1,10 @@
+I built a small WordPress plugin called GitHub Release Stats.
+
+It displays GitHub stars, release download counts, latest versions, and release dates using simple shortcodes inside WordPress.
+
+It is reusable for any public GitHub repository and designed to stay lightweight, clean, and easy to style.
+
+Built by Abdallah Aboelmagd.
+
+GitHub: https://github.com/Fat7i2017/github-release-stats
+Buy Me a Coffee: https://www.buymeacoffee.com/fat7i2017
