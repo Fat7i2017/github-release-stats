@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Release Stats</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero card">
+      <div class="eyebrow">Built by Abdallah Aboelmagd</div>
+      <h1>GitHub Release Stats</h1>
+      <p class="subtitle">Display live GitHub stars, release downloads, latest versions, and release dates inside WordPress.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/Fat7i2017/github-release-stats/releases">Download Plugin</a>
+        <a class="button secondary" href="https://github.com/Fat7i2017/github-release-stats">View on GitHub</a>
+      </div>
+      <div class="hero-stats">
+        <div class="mini-stat">
+          <span class="material-symbols-outlined" aria-hidden="true">download</span>
+          <span>Release downloads</span>
+        </div>
+        <div class="mini-stat">
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <span>Repository stars</span>
+        </div>
+        <div class="mini-stat">
+          <span class="material-symbols-outlined" aria-hidden="true">update</span>
+          <span>Latest versions</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid two-up">
+      <article class="card">
+        <h2>Problem</h2>
+        <p>WordPress sites often need real GitHub project numbers without manually updating them. Stars go stale, download counts drift, and release versions become easy to forget.</p>
+      </article>
+      <article class="card">
+        <h2>Solution</h2>
+        <p>Use lightweight shortcodes to show cached GitHub stats anywhere in WordPress. The plugin fetches public API data, caches it safely, and renders clean output without heavy setup.</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Shortcode examples</h2>
+      <div class="code-grid">
+        <pre><code>[github_repo_stars owner="Fat7i2017" repo="pullframe-releases"]</code></pre>
+        <pre><code>[github_release_downloads owner="Fat7i2017" repo="pullframe-releases" assets=".dmg,.exe,.zip"]</code></pre>
+        <pre><code>[github_latest_release owner="Fat7i2017" repo="pullframe-releases"]</code></pre>
+        <pre><code>[github_project_stats owner="Fat7i2017" repo="pullframe-releases" assets=".dmg,.exe,.zip"]</code></pre>
+      </div>
+    </section>
+
+    <section class="card flow-card">
+      <h2>How it works</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <span class="material-symbols-outlined" aria-hidden="true">code</span>
+          <strong>GitHub API</strong>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+          <strong>WordPress cache</strong>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="material-symbols-outlined" aria-hidden="true">view_carousel</span>
+          <strong>Shortcode output</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid two-up">
+      <article class="card">
+        <h2>Support</h2>
+        <p>Need help, found a bug, or want a feature?</p>
+        <p><a href="mailto:me@fat7i2017.com">me@fat7i2017.com</a></p>
+        <p><a href="https://github.com/Fat7i2017/github-release-stats/issues">Open a GitHub issue</a></p>
+      </article>
+      <article class="card">
+        <h2>Author</h2>
+        <p>Built by Abdallah Aboelmagd.</p>
+        <p><a href="https://abdallahaboelmagd.com">Website</a></p>
+        <p><a href="https://github.com/Fat7i2017">GitHub profile</a></p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

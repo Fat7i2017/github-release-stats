@@ -1,0 +1,134 @@
+.grs-admin {
+	--grs-bg: #f5f5f7;
+	--grs-card: rgba(255, 255, 255, 0.9);
+	--grs-text: #111111;
+	--grs-muted: #5a5a5f;
+	--grs-border: rgba(17, 17, 17, 0.08);
+	--grs-accent: #2f8f5b;
+	--grs-shadow: 0 20px 60px rgba(17, 17, 17, 0.08);
+	color: var(--grs-text);
+}
+
+.grs-admin-hero {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 28px;
+	margin: 24px 0;
+	background: linear-gradient(180deg, #ffffff 0%, #f8f8f9 100%);
+	border: 1px solid var(--grs-border);
+	border-radius: 24px;
+	box-shadow: var(--grs-shadow);
+}
+
+.grs-admin-hero h1 {
+	margin: 0 0 8px;
+	font-size: 32px;
+	line-height: 1.1;
+}
+
+.grs-admin-hero p {
+	margin: 0;
+	max-width: 720px;
+	font-size: 15px;
+	color: var(--grs-muted);
+}
+
+.grs-admin-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.grs-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 14px;
+	background: #ffffff;
+	border: 1px solid var(--grs-border);
+	border-radius: 999px;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.grs-admin-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 20px;
+	max-width: 1100px;
+}
+
+.grs-card {
+	padding: 24px;
+	background: var(--grs-card);
+	border: 1px solid var(--grs-border);
+	border-radius: 24px;
+	box-shadow: var(--grs-shadow);
+}
+
+.grs-card h2 {
+	margin: 0 0 16px;
+	font-size: 20px;
+}
+
+.grs-card p {
+	color: var(--grs-muted);
+}
+
+.grs-admin .form-table th {
+	width: 220px;
+}
+
+.grs-admin .grs-admin-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.grs-admin .grs-admin-actions form {
+	margin: 0;
+}
+
+.grs-link-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.grs-link-list li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.grs-link-list a {
+	color: var(--grs-accent);
+	text-decoration: none;
+}
+
+.grs-link-list a:hover {
+	text-decoration: underline;
+}
+
+.material-symbols-outlined {
+	font-family: "Material Symbols Outlined";
+	font-weight: normal;
+	font-style: normal;
+	font-size: 20px;
+	line-height: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-feature-settings: "liga";
+	-webkit-font-feature-settings: "liga";
+	font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+@media (max-width: 782px) {
+	.grs-admin-hero {
+		flex-direction: column;
+	}
+}
